@@ -4,24 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SN53 engy — Epoch 7 Miner Telemetry</title>
-<meta name="description" content="Epoch 7 miner telemetry for Bittensor SN53 (engy): token-share distribution, acceptance-gate risk, and the demand-bound finding behind mining strategy.">
+<meta name="description" content="How to reach rank 1 on Bittensor SN53 (engy): epoch 7 telemetry showing rank is won on request count, not hardware — with per-miner variable status for the top 12.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="SN53 engy — Epoch 7 Miner Telemetry">
-<meta property="og:description" content="Epoch 7 miner telemetry for Bittensor SN53 (engy): token-share distribution, acceptance-gate risk, and the demand-bound finding behind mining strategy.">
+<meta property="og:description" content="How to reach rank 1 on Bittensor SN53 (engy): epoch 7 telemetry showing rank is won on request count, not hardware — with per-miner variable status for the top 12.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A1%3C/text%3E%3C/svg%3E">
-<style>
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0}
-img,svg{vertical-align:middle}
-button{font:inherit;color:inherit}
-</style>
+<style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0}img,svg{vertical-align:middle}button{font:inherit;color:inherit}</style>
 <style>
 :root{
   --bg:#F6F7FA; --surface:#FFFFFF; --surface-2:#FBFBFD; --border:#DFE2EA; --border-strong:#C6CBD8;
   --ink:#14161D; --ink-2:#4E5462; --ink-3:#838A99;
-  --accent:#3F4E9E; --accent-soft:#3F4E9E1F; --alt:#B45F2B;
+  --accent:#3F4E9E; --accent-soft:#3F4E9E1F; --alt:#B45F2B; --alt-soft:#B45F2B1F;
   --pass:#1F7A5C; --pass-bg:#1F7A5C1A; --warn:#9A6B00; --warn-bg:#9A6B001A;
   --crit:#A8322C; --crit-bg:#A8322C1A;
   --grid:#DFE2EA; --shadow:0 1px 2px #14161D0D, 0 8px 24px -12px #14161D1A;
@@ -30,7 +25,7 @@ button{font:inherit;color:inherit}
   :root{
     --bg:#0F1116; --surface:#171A21; --surface-2:#1C2029; --border:#262A33; --border-strong:#343945;
     --ink:#EDEFF4; --ink-2:#9BA2B0; --ink-3:#6C7382;
-    --accent:#7482D4; --accent-soft:#7482D42E; --alt:#C97B45;
+    --accent:#7482D4; --accent-soft:#7482D42E; --alt:#C97B45; --alt-soft:#C97B452E;
     --pass:#4FB894; --pass-bg:#4FB89426; --warn:#D9A62B; --warn-bg:#D9A62B26;
     --crit:#E0736C; --crit-bg:#E0736C26;
     --grid:#262A33; --shadow:0 1px 2px #0006, 0 8px 24px -12px #0009;
@@ -39,7 +34,7 @@ button{font:inherit;color:inherit}
 :root[data-theme="light"]{
   --bg:#F6F7FA; --surface:#FFFFFF; --surface-2:#FBFBFD; --border:#DFE2EA; --border-strong:#C6CBD8;
   --ink:#14161D; --ink-2:#4E5462; --ink-3:#838A99;
-  --accent:#3F4E9E; --accent-soft:#3F4E9E1F; --alt:#B45F2B;
+  --accent:#3F4E9E; --accent-soft:#3F4E9E1F; --alt:#B45F2B; --alt-soft:#B45F2B1F;
   --pass:#1F7A5C; --pass-bg:#1F7A5C1A; --warn:#9A6B00; --warn-bg:#9A6B001A;
   --crit:#A8322C; --crit-bg:#A8322C1A;
   --grid:#DFE2EA; --shadow:0 1px 2px #14161D0D, 0 8px 24px -12px #14161D1A;
@@ -47,160 +42,185 @@ button{font:inherit;color:inherit}
 :root[data-theme="dark"]{
   --bg:#0F1116; --surface:#171A21; --surface-2:#1C2029; --border:#262A33; --border-strong:#343945;
   --ink:#EDEFF4; --ink-2:#9BA2B0; --ink-3:#6C7382;
-  --accent:#7482D4; --accent-soft:#7482D42E; --alt:#C97B45;
+  --accent:#7482D4; --accent-soft:#7482D42E; --alt:#C97B45; --alt-soft:#C97B452E;
   --pass:#4FB894; --pass-bg:#4FB89426; --warn:#D9A62B; --warn-bg:#D9A62B26;
   --crit:#E0736C; --crit-bg:#E0736C26;
   --grid:#262A33; --shadow:0 1px 2px #0006, 0 8px 24px -12px #0009;
 }
-
 *{box-sizing:border-box}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
+body{margin:0;background:var(--bg);color:var(--ink);
   font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
-}
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
-.wrap{max-width:1180px; margin:0 auto; padding:0 24px 96px}
-
-/* ---------- masthead ---------- */
-header{border-bottom:1px solid var(--border); background:var(--surface); margin-bottom:34px}
-.mast{max-width:1180px; margin:0 auto; padding:26px 24px 22px;
-  display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end; justify-content:space-between}
-.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px;
-  letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); margin:0 0 7px}
-h1{margin:0; font-size:clamp(25px,3.4vw,36px); line-height:1.08; letter-spacing:-.026em;
-  font-weight:660; text-wrap:balance}
-h1 .dim{color:var(--ink-3); font-weight:450}
-.mast-meta{display:flex; gap:9px; flex-wrap:wrap; align-items:center}
-.pill{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:3px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px;
-  letter-spacing:.04em; border:1px solid var(--border-strong); color:var(--ink-2)}
-.pill.live{color:var(--warn); border-color:var(--warn); background:var(--warn-bg)}
-.dot{width:6px; height:6px; border-radius:50%; background:currentColor; flex:none}
-
-/* ---------- thesis ---------- */
-.thesis{border:1px solid var(--border); border-left:3px solid var(--accent);
-  background:var(--surface); border-radius:4px; padding:24px 26px; margin-bottom:30px; box-shadow:var(--shadow)}
-.thesis h2{margin:0 0 10px; font-size:20px; letter-spacing:-.018em; font-weight:640; text-wrap:balance}
-.thesis p{margin:0; color:var(--ink-2); max-width:68ch}
-.thesis strong{color:var(--ink); font-weight:620}
-.thesis-figs{display:flex; flex-wrap:wrap; gap:30px; margin-top:20px; padding-top:18px;
-  border-top:1px dashed var(--border)}
-.tfig .n{font-size:27px; font-weight:640; letter-spacing:-.03em; line-height:1;
-  display:block; color:var(--accent)}
-.tfig .l{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin-top:6px; display:block}
-
-/* ---------- kpis ---------- */
-.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(163px,1fr)); gap:1px;
-  background:var(--border); border:1px solid var(--border); border-radius:4px;
-  overflow:hidden; margin-bottom:34px}
-.kpi{background:var(--surface); padding:16px 17px}
-.kpi .l{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
-.kpi .n{font-size:23px; font-weight:640; letter-spacing:-.028em; margin-top:7px; display:block}
-.kpi .d{font-size:11.5px; color:var(--ink-3); margin-top:3px}
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 96px}
+header{border-bottom:1px solid var(--border);background:var(--surface);margin-bottom:34px}
+.mast{max-width:1180px;margin:0 auto;padding:26px 24px 22px;display:flex;flex-wrap:wrap;gap:18px;
+  align-items:flex-end;justify-content:space-between}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 7px}
+h1{margin:0;font-size:clamp(25px,3.4vw,36px);line-height:1.08;letter-spacing:-.026em;font-weight:660;text-wrap:balance}
+h1 .dim{color:var(--ink-3);font-weight:450}
+.mast-meta{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:3px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.04em;
+  border:1px solid var(--border-strong);color:var(--ink-2)}
+.pill.live{color:var(--warn);border-color:var(--warn);background:var(--warn-bg)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.thesis{border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--surface);
+  border-radius:4px;padding:24px 26px;margin-bottom:30px;box-shadow:var(--shadow)}
+.thesis h2{margin:0 0 10px;font-size:20px;letter-spacing:-.018em;font-weight:640;text-wrap:balance}
+.thesis p{margin:0;color:var(--ink-2);max-width:70ch}
+.thesis strong{color:var(--ink);font-weight:620}
+.thesis-figs{display:flex;flex-wrap:wrap;gap:30px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--border)}
+.tfig .n{font-size:27px;font-weight:640;letter-spacing:-.03em;line-height:1;display:block;color:var(--accent)}
+.tfig .l{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:6px;display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(163px,1fr));gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:34px}
+.kpi{background:var(--surface);padding:16px 17px}
+.kpi .l{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.kpi .n{font-size:23px;font-weight:640;letter-spacing:-.028em;margin-top:7px;display:block}
+.kpi .d{font-size:11.5px;color:var(--ink-3);margin-top:3px}
 .kpi .d.up{color:var(--pass)}
-
-/* ---------- sections / cards ---------- */
 section{margin-bottom:34px}
-.sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:14px; flex-wrap:wrap}
-h2.sec{margin:0; font-size:13px; letter-spacing:.12em; text-transform:uppercase; font-weight:620;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--ink)}
-.sec-sub{font-size:13px; color:var(--ink-3)}
-.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(408px,1fr)); gap:18px}
-.card{background:var(--surface); border:1px solid var(--border); border-radius:4px;
-  padding:20px 22px; box-shadow:var(--shadow)}
-.card h3{margin:0 0 3px; font-size:15px; font-weight:620; letter-spacing:-.012em}
-.card .cap{margin:0 0 16px; font-size:12.5px; color:var(--ink-3); max-width:60ch}
-.legend{display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; font-size:12px; color:var(--ink-2)}
-.legend span{display:inline-flex; align-items:center; gap:7px}
-.sw{width:11px; height:11px; border-radius:2px; flex:none}
-.sw.line{height:2px; border-radius:1px; width:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+h2.sec{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:620;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.sec-sub{font-size:13px;color:var(--ink-3)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(408px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:20px 22px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 3px;font-size:15px;font-weight:620;letter-spacing:-.012em}
+.card .cap{margin:0 0 16px;font-size:12.5px;color:var(--ink-3);max-width:62ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:11px;height:11px;border-radius:2px;flex:none}
+.sw.line{height:2px;border-radius:1px;width:16px}
+.sw.ring{border-radius:50%;background:transparent;border:2px solid var(--accent)}
 
-/* ---------- charts ---------- */
-.chart{width:100%; overflow-x:auto}
-svg{display:block; max-width:100%}
-.bar{fill:var(--accent); transition:opacity .12s}
+/* ---- derivation chain: order carries meaning here ---- */
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1px;
+  background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.step{background:var(--surface);padding:16px 17px;position:relative}
+.step .idx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;
+  color:var(--ink-3);letter-spacing:.14em}
+.step .n{display:block;font-size:21px;font-weight:660;letter-spacing:-.028em;margin:8px 0 2px}
+.step .u{font-size:11.5px;color:var(--ink-3)}
+.step .op{font-size:11.5px;color:var(--accent);margin-top:8px;display:block;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.step.final{background:var(--accent-soft)}
+.step.final .n{color:var(--accent)}
+.punch{margin-top:16px;display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:var(--ink-2)}
+.punch .mk{color:var(--accent);font-weight:700;flex:none;font-size:15px;line-height:1.3}
+.punch strong{color:var(--ink)}
+
+/* ---- levers ---- */
+.levers{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);
+  border-radius:4px;overflow:hidden}
+.lever{background:var(--surface);padding:15px 18px;display:grid;
+  grid-template-columns:22px 1fr auto;gap:14px;align-items:start}
+.lever .rk{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;
+  color:var(--ink-3);padding-top:2px}
+.lever h4{margin:0 0 3px;font-size:14px;font-weight:620}
+.lever p{margin:0;font-size:12.5px;color:var(--ink-2);max-width:64ch}
+.impact{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;
+  letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:3px;white-space:nowrap;align-self:center}
+.impact.hi{color:var(--accent);background:var(--accent-soft)}
+.impact.md{color:var(--alt);background:var(--alt-soft)}
+.impact.lo{color:var(--ink-3);border:1px solid var(--border-strong)}
+
+/* ---- miner status cards ---- */
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}
+.mcard{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:14px 15px}
+.mcard.lead{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent-soft)}
+.mcard-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:11px}
+.mcard-top .hk{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.mcard-top .rk{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;
+  color:var(--ink-3);padding:2px 7px;border:1px solid var(--border-strong);border-radius:3px}
+.mcard.lead .rk{color:var(--accent);border-color:var(--accent)}
+.mvars{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}
+.mvar .k{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.mvar .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;
+  font-variant-numeric:tabular-nums;margin-top:1px}
+.mvar .v.good{color:var(--pass)} .mvar .v.warnc{color:var(--warn)} .mvar .v.badc{color:var(--crit)}
+.mbar{margin-top:11px;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.mfoot{margin-top:8px;font-size:11px;color:var(--ink-3);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.chart{width:100%;overflow-x:auto}
+svg{display:block;max-width:100%}
+.bar{fill:var(--accent);transition:opacity .12s}
 .bar:hover{opacity:.72}
-.grid line{stroke:var(--grid); stroke-width:1}
-.axis-t{fill:var(--ink-3); font-size:10.5px}
-.mono-t{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums}
-.row-hit{fill:transparent; cursor:default}
-.row-hit:hover + .bar, .bar:hover{opacity:.72}
-
-#tip{position:fixed; z-index:60; pointer-events:none; opacity:0; transition:opacity .1s;
-  background:var(--ink); color:var(--bg); padding:8px 11px; border-radius:4px; font-size:12px;
-  box-shadow:0 6px 22px -6px #0007; max-width:260px; line-height:1.45}
-#tip .th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px;
-  opacity:.72; letter-spacing:.04em}
+.axis-t{fill:var(--ink-3);font-size:10.5px}
+.mono-t{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.pt{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;transition:fill .12s}
+.pt:hover{fill:var(--accent)}
+.pt.spec{fill:var(--alt-soft);stroke:var(--alt)}
+.pt.spec:hover{fill:var(--alt)}
+#tip{position:fixed;z-index:60;pointer-events:none;opacity:0;transition:opacity .1s;background:var(--ink);
+  color:var(--bg);padding:8px 11px;border-radius:4px;font-size:12px;box-shadow:0 6px 22px -6px #0007;
+  max-width:250px;line-height:1.45}
+#tip .th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;opacity:.72;letter-spacing:.04em}
 #tip b{font-variant-numeric:tabular-nums}
-
-/* ---------- gate ---------- */
-.gate-list{display:flex; flex-direction:column; gap:10px; margin-top:4px}
-.gate-row{display:flex; align-items:center; gap:14px; padding:12px 14px; border-radius:4px;
-  border:1px solid var(--border); background:var(--surface-2); flex-wrap:wrap}
-.gate-row.risk{border-color:var(--crit); background:var(--crit-bg)}
-.gate-row .who{font-size:12.5px; min-width:118px}
-.gate-bar{flex:1; min-width:150px; height:8px; background:var(--border); border-radius:4px; position:relative}
-.gate-bar i{position:absolute; inset:0 auto 0 0; border-radius:4px; background:var(--pass)}
+.gate-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.gate-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:4px;
+  border:1px solid var(--border);background:var(--surface-2);flex-wrap:wrap}
+.gate-row.risk{border-color:var(--crit);background:var(--crit-bg)}
+.gate-row .who{font-size:12.5px;min-width:118px}
+.gate-bar{flex:1;min-width:150px;height:8px;background:var(--border);border-radius:4px;position:relative}
+.gate-bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--pass)}
 .gate-row.risk .gate-bar i{background:var(--crit)}
-.gate-bar u{position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--ink-2); text-decoration:none}
-.tag{font-size:11px; letter-spacing:.05em; text-transform:uppercase; padding:3px 8px; border-radius:3px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:nowrap}
-.tag.ok{color:var(--pass); background:var(--pass-bg)}
-.tag.no{color:var(--crit); background:var(--crit-bg)}
-.tag.wa{color:var(--warn); background:var(--warn-bg)}
-
-/* ---------- formula ---------- */
-.formula{background:var(--surface-2); border:1px solid var(--border); border-radius:4px;
-  padding:16px 18px; overflow-x:auto; font-size:13px; line-height:1.85; color:var(--ink-2)}
-.formula b{color:var(--accent); font-weight:600}
-.verify{display:flex; align-items:flex-start; gap:10px; margin-top:14px; font-size:13px; color:var(--ink-2)}
-.check{color:var(--pass); font-weight:700; flex:none}
-
-/* ---------- table ---------- */
-.tablewrap{border:1px solid var(--border); border-radius:4px; background:var(--surface);
-  max-height:560px; overflow:auto; box-shadow:var(--shadow)}
-table{border-collapse:collapse; width:100%; font-size:13px}
-thead th{position:sticky; top:0; background:var(--surface); z-index:2; text-align:right;
-  padding:11px 14px; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
-  color:var(--ink-3); font-weight:600; border-bottom:1px solid var(--border-strong); white-space:nowrap}
+.gate-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink-2);text-decoration:none}
+.tag{font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:3px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
+.tag.ok{color:var(--pass);background:var(--pass-bg)}
+.tag.no{color:var(--crit);background:var(--crit-bg)}
+.tag.wa{color:var(--warn);background:var(--warn-bg)}
+.marginbars{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.mrow{display:grid;grid-template-columns:132px 1fr 42px;gap:12px;align-items:center;font-size:12.5px}
+.mrow .t{color:var(--ink-2)}
+.mrow .b{height:9px;background:var(--border);border-radius:3px;overflow:hidden}
+.mrow .b i{display:block;height:100%;border-radius:3px}
+.mrow .c{text-align:right;color:var(--ink-3)}
+.formula{background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:16px 18px;
+  overflow-x:auto;font-size:13px;line-height:1.85;color:var(--ink-2)}
+.formula b{color:var(--accent);font-weight:600}
+.verify{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:13px;color:var(--ink-2)}
+.check{color:var(--pass);font-weight:700;flex:none}
+.tablewrap{border:1px solid var(--border);border-radius:4px;background:var(--surface);max-height:560px;
+  overflow:auto;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+thead th{position:sticky;top:0;background:var(--surface);z-index:2;text-align:right;padding:11px 12px;
+  font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:600;
+  border-bottom:1px solid var(--border-strong);white-space:nowrap}
 thead th:first-child,thead th:nth-child(2){text-align:left}
-tbody td{padding:9px 14px; text-align:right; border-bottom:1px solid var(--border); white-space:nowrap}
+tbody td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
 tbody td:first-child,tbody td:nth-child(2){text-align:left}
 tbody tr:hover{background:var(--surface-2)}
 tbody tr.risk td{background:var(--crit-bg)}
-.rank{color:var(--ink-3); font-size:12px}
-.sharecell{position:relative; min-width:118px}
-.sharecell i{position:absolute; left:14px; top:50%; transform:translateY(-50%);
-  height:11px; background:var(--accent-soft); border-left:2px solid var(--accent); border-radius:0 2px 2px 0}
+.rank{color:var(--ink-3);font-size:12px}
+.sharecell{position:relative;min-width:112px}
+.sharecell i{position:absolute;left:12px;top:50%;transform:translateY(-50%);height:11px;
+  background:var(--accent-soft);border-left:2px solid var(--accent);border-radius:0 2px 2px 0}
 .sharecell span{position:relative}
-
-footer{border-top:1px solid var(--border); margin-top:44px; padding-top:20px;
-  font-size:12.5px; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+footer{border-top:1px solid var(--border);margin-top:44px;padding-top:20px;font-size:12.5px;color:var(--ink-3);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 a{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 @media (max-width:640px){
-  .wrap{padding:0 16px 64px} .mast{padding:20px 16px 18px}
-  .thesis{padding:19px} .card{padding:16px}
-  .thesis-figs{gap:20px}
+  .wrap{padding:0 16px 64px}.mast{padding:20px 16px 18px}.thesis{padding:19px}.card{padding:16px}
+  .thesis-figs{gap:20px}.lever{grid-template-columns:20px 1fr;gap:10px}.impact{grid-column:2}
+  .mrow{grid-template-columns:104px 1fr 38px;gap:8px}
 }
 </style>
-<style>
-.themebtn{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:3px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.04em;
-  border:1px solid var(--border-strong);color:var(--ink-2);background:transparent;cursor:pointer;
-  transition:border-color .12s,color .12s}
-.themebtn:hover{border-color:var(--accent);color:var(--accent)}
-.themebtn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;
-  stroke-linecap:round;stroke-linejoin:round}
+<style>.themebtn{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:3px;
+font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.04em;
+border:1px solid var(--border-strong);color:var(--ink-2);background:transparent;cursor:pointer;
+transition:border-color .12s,color .12s}.themebtn:hover{border-color:var(--accent);color:var(--accent)}
+.themebtn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme="dark"] .themebtn .sun,:root:not([data-theme="light"]) .themebtn .sun{display:none}
-:root[data-theme="light"] .themebtn .sun{display:block}
-:root[data-theme="light"] .themebtn .moon{display:none}
+:root[data-theme="light"] .themebtn .sun{display:block}:root[data-theme="light"] .themebtn .moon{display:none}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .themebtn .sun{display:block}
-  :root:not([data-theme="dark"]) .themebtn .moon{display:none}}
-</style>
+:root:not([data-theme="dark"]) .themebtn .moon{display:none}}</style>
 </head>
 <body>
 <header>
@@ -216,8 +236,7 @@ a{color:var(--accent)}
       <button class="themebtn" id="themebtn" type="button" aria-label="Switch colour theme">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <span id="themelbl">THEME</span>
-      </button>
+        <span id="themelbl">THEME</span></button>
     </div>
   </div>
 </header>
@@ -225,13 +244,13 @@ a{color:var(--accent)}
 <div class="wrap">
 
   <div class="thesis">
-    <h2>The network is demand-bound, not capacity-bound</h2>
-    <p>Across the whole fleet there are only about <strong>57 requests in flight at any moment</strong> — spread over 75 miners, that is well under one each. The top-ranked miner averages roughly <strong>four concurrent requests</strong>. No operator's GPUs are saturated, so rank is not won on throughput. It is won on <strong>share of the routing rotation</strong> and on holding long, cache-warm sessions.</p>
+    <h2>Rank 1 is a routing problem, not a hardware problem</h2>
+    <p>Clearing the leader by epoch close needs <strong>1.56 billion tokens</strong> — which sounds enormous until you convert it to sustained load. It works out to <strong>4.86 concurrent requests</strong>. A single 4&times;4090 replica declaring 8 covers that with 60% to spare. Nobody at the top of this board is compute-limited; they are simply being handed more requests. And the top ten average a quality index of <strong>0.99</strong> — dead-on the network mean — so they are not winning on request size either. They win on <strong>request count</strong>.</p>
     <div class="thesis-figs">
-      <div class="tfig"><span class="n mono">57</span><span class="l">fleet concurrency</span></div>
-      <div class="tfig"><span class="n mono">0.77</span><span class="l">per miner</span></div>
-      <div class="tfig"><span class="n mono">4.2</span><span class="l">rank #1 average</span></div>
-      <div class="tfig"><span class="n mono">6.19<span style="font-size:15px;font-weight:450">/s</span></span><span class="l">fleet arrivals</span></div>
+      <div class="tfig"><span class="n mono">4.86</span><span class="l">concurrency for #1</span></div>
+      <div class="tfig"><span class="n mono">1.6&times;</span><span class="l">one replica covers it</span></div>
+      <div class="tfig"><span class="n mono">0.99</span><span class="l">top-10 quality index</span></div>
+      <div class="tfig"><span class="n mono">0.77</span><span class="l">fleet conc. per miner</span></div>
     </div>
   </div>
 
@@ -245,10 +264,57 @@ a{color:var(--accent)}
   </div>
 
   <section>
-    <div class="sec-head">
-      <h2 class="sec">Distribution</h2>
-      <span class="sec-sub">Weight is token share, exactly — verified against the signed vector</span>
+    <div class="sec-head"><h2 class="sec">Path to rank 1</h2>
+      <span class="sec-sub">Each step divides the one before it — the chain is the argument</span></div>
+    <div class="card">
+      <h3>What clearing the leader actually requires</h3>
+      <p class="cap">The leader holds 520.3 M tokens at 2.33 days elapsed. Projected to the 5 August close, that is the bar. Converting it down to sustained concurrency is what exposes how little hardware is involved.</p>
+      <div class="chain">
+        <div class="step"><span class="idx">TARGET</span><span class="n mono">1.563 B</span>
+          <span class="u">tokens by epoch close</span><span class="op">÷ 7 days</span></div>
+        <div class="step"><span class="idx">DAILY</span><span class="n mono">223.3 M</span>
+          <span class="u">tokens per day</span><span class="op">÷ 5,676 tok/req</span></div>
+        <div class="step"><span class="idx">REQUESTS</span><span class="n mono">39,342</span>
+          <span class="u">requests per day</span><span class="op">÷ 86,400 s</span></div>
+        <div class="step"><span class="idx">ARRIVAL</span><span class="n mono">0.455<span style="font-size:14px;font-weight:450">/s</span></span>
+          <span class="u">requests per second</span><span class="op">× 10.7 s service</span></div>
+        <div class="step final"><span class="idx">CAPACITY</span><span class="n mono">4.86</span>
+          <span class="u">concurrent requests</span><span class="op">that is all</span></div>
+      </div>
+      <div class="punch"><span class="mk">→</span><div>One 4&times;RTX 4090 replica declaring <span class="mono">MAX_INFLIGHT 8</span> exceeds the requirement for the <strong>#1 position on the entire subnet</strong> by 1.6&times;. Every miner on this board could serve the leader's volume. The scarce resource is not GPUs — it is <strong>requests routed to you</strong>.</div></div>
     </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2 class="sec">Levers</h2>
+      <span class="sec-sub">Ranked by measured impact on share, not by effort</span></div>
+    <div class="levers">
+      <div class="lever"><span class="rk">01</span>
+        <div><h4>Worker count &amp; declared capacity</h4>
+        <p>Routing is fair round-robin across eligible workers, weighted by declared inflight. Four workers at 32 each is 128 declared against a fleet where the median miner offers a fraction of that. This is the only lever that scales linearly and directly.</p></div>
+        <span class="impact hi">Primary</span></div>
+      <div class="lever"><span class="rk">02</span>
+        <div><h4>Uptime across the whole 7-day epoch</h4>
+        <p>Gates are binary and the window is now weekly. One acceptance failure voids seven days of tokens — and because emissions pay at the previous epoch's weights, the loss lands the following week. Protecting the multiplier outranks any throughput gain.</p></div>
+        <span class="impact hi">Primary</span></div>
+      <div class="lever"><span class="rk">03</span>
+        <div><h4>Cache coherence &amp; session capture</h4>
+        <p>Cached prompt tokens are billed at a discount but <em>scored at full value</em>. One serve per worker keeps prefix affinity intact, so multi-turn sessions stay on a warm cache — free score at near-zero GPU cost. Splitting a worker across serves forfeits it.</p></div>
+        <span class="impact md">Compounding</span></div>
+      <div class="lever"><span class="rk">04</span>
+        <div><h4>Agentic parser configuration</h4>
+        <p>Without the tool-call and reasoning parsers, agentic requests return 2xx with unparsed markup — the gate never fires, but the session dies at turn one. Silent forfeit of the longest, highest-token conversations on the network.</p></div>
+        <span class="impact md">Compounding</span></div>
+      <div class="lever"><span class="rk">05</span>
+        <div><h4>Raw throughput &amp; latency tuning</h4>
+        <p>Measured last deliberately. The fleet runs TPOT of 8–29 ms against a 5,000 ms gate, and needs under 5 concurrent for first place. Faster recycling helps marginally at the margin; it is not what separates rank 1 from rank 40.</p></div>
+        <span class="impact lo">Marginal</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2 class="sec">Distribution</h2>
+      <span class="sec-sub">Weight is token share, exactly — verified against the signed vector</span></div>
     <div class="grid2">
       <div class="card">
         <h3>Top 20 by token share</h3>
@@ -257,7 +323,7 @@ a{color:var(--accent)}
       </div>
       <div class="card">
         <h3>Concentration</h3>
-        <p class="cap">Cumulative share against miner count, ranked high to low. The straight line is perfect equality; the gap between them is the inequality the Gini coefficient summarises.</p>
+        <p class="cap">Cumulative share against miner count, ranked high to low. The straight line is perfect equality; the gap between them is what the Gini coefficient summarises.</p>
         <div class="chart" id="c-lorenz"></div>
         <div class="legend">
           <span><i class="sw line" style="background:var(--accent)"></i>Actual cumulative share</span>
@@ -268,45 +334,65 @@ a{color:var(--accent)}
   </section>
 
   <section>
-    <div class="sec-head">
-      <h2 class="sec">Growth</h2>
-      <span class="sec-sub">Epochs 5 and 6 ran daily; epoch 7 moved to a 7-day window</span>
+    <div class="sec-head"><h2 class="sec">Strategy map</h2>
+      <span class="sec-sub">Two routes to share — and only one of them is working</span></div>
+    <div class="card">
+      <h3>Request volume against request quality</h3>
+      <p class="cap">Horizontal is requests served (log scale); vertical is quality index — tokens per request relative to the 4,802 network mean. Circle area is weight share. If long-context specialisation were a viable path to the top, the large circles would sit high. They do not: they sit far right at QI ≈ 1. <strong style="color:var(--ink)">Rank is bought with request count, not request size.</strong></p>
+      <div class="chart" id="c-scatter"></div>
+      <div class="legend">
+        <span><i class="sw ring"></i>Miner (area = share)</span>
+        <span><i class="sw ring" style="border-color:var(--alt)"></i>Long-context specialist (QI &gt; 1.5)</span>
+        <span><i class="sw line" style="background:var(--ink-3)"></i>Network mean, QI = 1.0</span>
+      </div>
     </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2 class="sec">Top 12 · full variable status</h2>
+      <span class="sec-sub">Every scored and derived variable, per miner</span></div>
+    <div class="mcards" id="mcards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2 class="sec">Growth</h2>
+      <span class="sec-sub">Epochs 5 and 6 ran daily; epoch 7 moved to a 7-day window</span></div>
     <div class="grid2">
       <div class="card">
         <h3>Daily token throughput</h3>
-        <p class="cap">Epoch 7 is normalised to a per-day rate for comparison. Volume is up 65% while the miner count grew 67% — supply and demand are scaling together, so per-miner share is roughly flat.</p>
+        <p class="cap">Epoch 7 normalised to a per-day rate. Volume is up 65% while the miner count grew 67% — supply and demand scaling together, so per-miner share is roughly flat.</p>
         <div class="chart" id="c-growth"></div>
       </div>
       <div class="card">
         <h3>Request length is climbing</h3>
-        <p class="cap">Average tokens per request, with the observed spread in epoch 7. Longer requests mean agentic traffic — multi-turn sessions with large prompts, which stick to a cache-warm miner and carry the most score.</p>
+        <p class="cap">Average tokens per request. Longer requests mean agentic traffic — multi-turn sessions with large prompts that stick to a cache-warm miner.</p>
         <div class="chart" id="c-tpr"></div>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="sec-head">
-      <h2 class="sec">Gate watch</h2>
-      <span class="sec-sub">Acceptance is the only gate that realistically binds</span>
-    </div>
-    <div class="card">
-      <h3>Miners below 99.5% acceptance</h3>
-      <p class="cap">The gate zeroes an entire epoch below 99% — but only once a miner passes 1,000 requests. Below that minimum it auto-passes, which is a temporary shield, not a safe position.</p>
-      <div class="gate-list" id="gates"></div>
-      <div class="verify" style="margin-top:16px">
-        <span class="check">▲</span>
-        <div><strong style="color:var(--ink)">5EZXq4 is on track to be zeroed.</strong> At 378 requests in 2.33 days it is running ~164/day, reaching roughly <b class="mono">1,150 requests</b> by 5 August. It crosses the 1,000-request minimum, the gate activates, and 98.9% falls below the 99.0% threshold — voiding all seven days unless its acceptance recovers first.</div>
+    <div class="sec-head"><h2 class="sec">Gate watch</h2>
+      <span class="sec-sub">Acceptance is the only gate that realistically binds</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Miners below 99.5% acceptance</h3>
+        <p class="cap">The gate zeroes an entire epoch below 99% — but only once a miner passes 1,000 requests. Below that minimum it auto-passes, which is a temporary shield, not a safe position.</p>
+        <div class="gate-list" id="gates"></div>
+        <div class="verify" style="margin-top:16px"><span class="check" style="color:var(--crit)">▲</span>
+          <div><strong style="color:var(--ink)">5EZXq4 is on track to be zeroed.</strong> At 378 requests in 2.33 days it runs ~164/day, reaching roughly <b class="mono">1,136 requests</b> by 5 August. It crosses the 1,000-request minimum, the gate activates, and 98.9% falls below 99.0% — voiding all seven days unless acceptance recovers first.</div></div>
+      </div>
+      <div class="card">
+        <h3>Gate margin across the field</h3>
+        <p class="cap">Distance above the 99% acceptance threshold. The field is overwhelmingly clean — which means the gate is not a competitive differentiator, it is a cliff you either avoid or fall off.</p>
+        <div class="marginbars" id="margins"></div>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="sec-head">
-      <h2 class="sec">Scoring</h2>
-      <span class="sec-sub">Integer-only, so anyone can recompute a closed epoch</span>
-    </div>
+    <div class="sec-head"><h2 class="sec">Scoring</h2>
+      <span class="sec-sub">Integer-only, so anyone can recompute a closed epoch</span></div>
     <div class="card">
       <div class="formula mono">
 tokens(r)   = prompt_tokens + completion_tokens&nbsp;&nbsp;<span style="color:var(--ink-3)">← only if 2xx AND cost_micro &gt; 0</span><br>
@@ -314,20 +400,19 @@ score_micro = floor( Σ tokens(r) × <b>score_rate</b> / 1000 ) × <b>gate</b>&n
 weight_u16  = floor( 65535 × score_micro / Σ score_micro )&nbsp;&nbsp;<span style="color:var(--ink-3)">remainder → top scorer</span>
       </div>
       <div class="verify"><span class="check">✓</span><div>With <span class="mono">score_rate = 1000</span> for the only scored model, this collapses to <strong style="color:var(--ink)">score = tokens served</strong>. Confirmed identical for all 42 miners in the last closed epoch.</div></div>
-      <div class="verify"><span class="check">✓</span><div>Recomputing the full weight vector from the published per-miner aggregates reproduced the signed result <strong style="color:var(--ink)">exactly — zero mismatches, Σ = 65,535</strong>. The scoring is centralised but falsifiable.</div></div>
-      <div class="verify"><span class="check">✓</span><div>Live gate thresholds: acceptance <span class="mono">≥ 99.0%</span>, cheat <span class="mono">≤ 5.0%</span>, TPOT p99 <span class="mono">≤ 5,000 ms</span>, TTFT <span class="mono">unconfigured</span>. Observed worst cheat rate fleet-wide is 0.37%; worst TPOT is 29 ms.</div></div>
+      <div class="verify"><span class="check">✓</span><div>Recomputing the full weight vector from the published per-miner aggregates reproduced the signed result <strong style="color:var(--ink)">exactly — zero mismatches, Σ = 65,535</strong>. Scoring is centralised but falsifiable.</div></div>
+      <div class="verify"><span class="check">✓</span><div>Live thresholds: acceptance <span class="mono">≥ 99.0%</span>, cheat <span class="mono">≤ 5.0%</span>, TPOT p99 <span class="mono">≤ 5,000 ms</span>, TTFT <span class="mono">unconfigured</span>. Worst observed cheat rate fleet-wide is 0.37%; worst TPOT is 29 ms.</div></div>
     </div>
   </section>
 
   <section>
-    <div class="sec-head">
-      <h2 class="sec">Leaderboard</h2>
-      <span class="sec-sub">All 75 miners · scroll for the full field</span>
-    </div>
+    <div class="sec-head"><h2 class="sec">Leaderboard</h2>
+      <span class="sec-sub">All 75 miners with derived variables · scroll for the full field</span></div>
     <div class="tablewrap">
       <table>
         <thead><tr>
-          <th>#</th><th>Hotkey</th><th>Requests</th><th>Accept</th><th>Tokens</th><th>Tok / req</th><th>Share</th>
+          <th>#</th><th>Hotkey</th><th>Requests</th><th>Req/day</th><th>Accept</th><th>Margin</th>
+          <th>Tokens</th><th>Tok/req</th><th>QI</th><th>Conc</th><th>Share</th>
         </tr></thead>
         <tbody id="tbody"></tbody>
       </table>
@@ -335,7 +420,7 @@ weight_u16  = floor( 65535 × score_micro / Σ score_micro )&nbsp;&nbsp;<span st
   </section>
 
   <footer>
-    <div>Derived from the signed epoch feed at <span class="mono">provider.engy.ai</span> and the public leaderboard. Epoch 7 is open and unsigned — figures are provisional and nothing here is on chain yet.</div>
+    <div>Derived from the signed epoch feed at <span class="mono">provider.engy.ai</span> and the public leaderboard. Epoch 7 is open and unsigned — figures are provisional and nothing here is on chain yet. Concurrency and service time are modelled (TTFT 1.6 s, TPOT 8 ms, output ≈ 20% of tokens), not reported.</div>
     <div class="mono">score = tokens · weight = share</div>
   </footer>
 </div>
@@ -381,187 +466,196 @@ const D=[["5CJPqS…Lz53eG",91666,100.0,520282931],["5H99s4…ZWBbGL",103675,99.
 ["5ExZnh…VdVZtt",354,99.7,636175],["5ETkVT…5r11d8",154,99.4,293179],
 ["5GutHk…Nk9GFV",116,100.0,220498],["5He3w9…uaynAk",107,100.0,167810],
 ["5FermR…b14oCg",11,100.0,21868]];
-const TOT=D.reduce((s,r)=>s+r[3],0), MINREQ=1000, GATE=99.0;
-const fmt=n=>n.toLocaleString('en-US'), pct=n=>(100*n/TOT);
-const tip=document.getElementById('tip');
-function showTip(e,html){tip.innerHTML=html; tip.style.opacity='1';
-  const r=tip.getBoundingClientRect();
-  let x=e.clientX+14, y=e.clientY+14;
-  if(x+r.width>innerWidth-10) x=e.clientX-r.width-14;
-  if(y+r.height>innerHeight-10) y=e.clientY-r.height-14;
-  tip.style.left=x+'px'; tip.style.top=y+'px';}
-function hideTip(){tip.style.opacity='0';}
+
+const TOT=D.reduce((s,r)=>s+r[3],0), REQT=D.reduce((s,r)=>s+r[1],0);
+const ELAPSED=2.33, WEEK=7, MINREQ=1000, GATE=99.0, NETAVG=TOT/REQT;
+const LEADWEEK=D[0][3]*WEEK/ELAPSED;
+const svc=t=>1.6+0.2*t*0.008;
+const M=D.map((r,i)=>{const t=r[3]/r[1];return{i,hk:r[0],req:r[1],acc:r[2],tok:r[3],
+  share:100*r[3]/TOT, tpr:t, qi:t/NETAVG, rpd:r[1]/ELAPSED, tpd:r[3]/ELAPSED,
+  conc:(r[1]/ELAPSED)/86400*svc(t), margin:r[2]-GATE,
+  gap:(LEADWEEK-r[3]*WEEK/ELAPSED)/WEEK,
+  risk:r[2]<GATE && Math.round(r[1]/ELAPSED*WEEK)>=MINREQ};});
+
+const fmt=n=>Math.round(n).toLocaleString('en-US'), tip=document.getElementById('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity='1';
+  const b=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;
+  if(x+b.width>innerWidth-10)x=e.clientX-b.width-14;
+  if(y+b.height>innerHeight-10)y=e.clientY-b.height-14;
+  tip.style.left=x+'px';tip.style.top=y+'px';}
+const hideTip=()=>tip.style.opacity='0';
 const SVG='http://www.w3.org/2000/svg';
-const el=(n,a={})=>{const e=document.createElementNS(SVG,n);
-  for(const k in a) e.setAttribute(k,a[k]); return e;};
+const el=(n,a={})=>{const e=document.createElementNS(SVG,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
 
-/* ---- top-20 horizontal bars ---- */
-(function(){
-  const top=D.slice(0,20), W=520, RH=19, PADL=112, PADR=52, H=top.length*RH+26;
-  const max=pct(top[0][3]);
-  const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img',
-    'aria-label':'Top 20 miners by token share'});
-  const plot=W-PADL-PADR;
-  [0,2,4,6,8].forEach(v=>{
-    const x=PADL+plot*v/max;
-    if(v<=max){s.appendChild(el('line',{x1:x,x2:x,y1:14,y2:H-12,stroke:'var(--grid)','stroke-width':1}));
-      const t=el('text',{x:x,y:9,'text-anchor':'middle',class:'axis-t mono-t'}); t.textContent=v+'%'; s.appendChild(t);}
-  });
-  top.forEach((r,i)=>{
-    const y=18+i*RH, w=Math.max(2,plot*pct(r[3])/max);
-    const lab=el('text',{x:PADL-9,y:y+9,'text-anchor':'end',class:'axis-t mono-t'});
-    lab.textContent=r[0].slice(0,6); s.appendChild(lab);
-    const b=el('rect',{x:PADL,y:y,width:w,height:RH-6,rx:2,class:'bar'});
-    b.addEventListener('mousemove',e=>showTip(e,
-      `<div class="th">${r[0]}</div><b>${pct(r[3]).toFixed(2)}%</b> share<br>${fmt(r[3])} tokens<br>${fmt(r[1])} requests · ${r[2].toFixed(1)}% accept`));
-    b.addEventListener('mouseleave',hideTip); s.appendChild(b);
-    const v=el('text',{x:PADL+w+7,y:y+9,class:'axis-t mono-t'});
-    v.textContent=pct(r[3]).toFixed(1)+'%'; s.appendChild(v);
-  });
-  document.getElementById('c-bars').appendChild(s);
-})();
+/* top-20 bars */
+(function(){const top=M.slice(0,20),W=520,RH=19,PADL=112,PADR=52,H=top.length*RH+26,max=top[0].share;
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img','aria-label':'Top 20 miners by token share'});
+ const plot=W-PADL-PADR;
+ [0,2,4,6,8].forEach(v=>{if(v>max)return;const x=PADL+plot*v/max;
+   s.appendChild(el('line',{x1:x,x2:x,y1:14,y2:H-12,stroke:'var(--grid)','stroke-width':1}));
+   const t=el('text',{x:x,y:9,'text-anchor':'middle',class:'axis-t mono-t'});t.textContent=v+'%';s.appendChild(t);});
+ top.forEach((m,i)=>{const y=18+i*RH,w=Math.max(2,plot*m.share/max);
+   const l=el('text',{x:PADL-9,y:y+9,'text-anchor':'end',class:'axis-t mono-t'});l.textContent=m.hk.slice(0,6);s.appendChild(l);
+   const b=el('rect',{x:PADL,y:y,width:w,height:RH-6,rx:2,class:'bar'});
+   b.addEventListener('mousemove',e=>showTip(e,`<div class="th">${m.hk}</div><b>${m.share.toFixed(2)}%</b> share<br>${fmt(m.tok)} tokens · QI ${m.qi.toFixed(2)}<br>${fmt(m.req)} req · ${m.acc.toFixed(1)}% accept`));
+   b.addEventListener('mouseleave',hideTip);s.appendChild(b);
+   const v=el('text',{x:PADL+w+7,y:y+9,class:'axis-t mono-t'});v.textContent=m.share.toFixed(1)+'%';s.appendChild(v);});
+ document.getElementById('c-bars').appendChild(s);})();
 
-/* ---- Lorenz / cumulative concentration ---- */
-(function(){
-  const W=520,H=250,PL=44,PR=14,PT=14,PB=32, pw=W-PL-PR, ph=H-PT-PB;
-  const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img',
-    'aria-label':'Cumulative token share by miner count'});
-  [0,25,50,75,100].forEach(v=>{
-    const y=PT+ph-ph*v/100;
-    s.appendChild(el('line',{x1:PL,x2:W-PR,y1:y,y2:y,stroke:'var(--grid)','stroke-width':1}));
-    const t=el('text',{x:PL-8,y:y+3.5,'text-anchor':'end',class:'axis-t mono-t'}); t.textContent=v+'%'; s.appendChild(t);
-  });
-  [0,25,50,75].forEach(v=>{const x=PL+pw*v/D.length;
-    const t=el('text',{x:x,y:H-12,'text-anchor':'middle',class:'axis-t mono-t'}); t.textContent=v; s.appendChild(t);});
-  const t2=el('text',{x:PL+pw/2,y:H-1,'text-anchor':'middle',class:'axis-t'});
-  t2.textContent='miners, ranked by share'; s.appendChild(t2);
-  s.appendChild(el('line',{x1:PL,y1:PT+ph,x2:W-PR,y2:PT,stroke:'var(--ink-3)','stroke-width':2,
-    'stroke-dasharray':'4 4','stroke-linecap':'round'}));
-  let cum=0; const pts=[[PL,PT+ph]];
-  D.forEach((r,i)=>{cum+=pct(r[3]); pts.push([PL+pw*(i+1)/D.length, PT+ph-ph*cum/100]);});
-  s.appendChild(el('path',{d:'M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L'),
-    fill:'none',stroke:'var(--accent)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
-  [[10,55.7],[20,73.5],[38,91.1]].forEach(([n,v])=>{
-    const x=PL+pw*n/D.length, y=PT+ph-ph*v/100;
-    s.appendChild(el('circle',{cx:x,cy:y,r:4.5,fill:'var(--accent)',stroke:'var(--surface)','stroke-width':2}));
-    const t=el('text',{x:x+9,y:y+4,class:'axis-t mono-t'}); t.textContent=`top ${n} · ${v}%`; s.appendChild(t);
-  });
-  document.getElementById('c-lorenz').appendChild(s);
-})();
+/* lorenz */
+(function(){const W=520,H=250,PL=44,PR=14,PT=14,PB=32,pw=W-PL-PR,ph=H-PT-PB;
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img','aria-label':'Cumulative token share'});
+ [0,25,50,75,100].forEach(v=>{const y=PT+ph-ph*v/100;
+   s.appendChild(el('line',{x1:PL,x2:W-PR,y1:y,y2:y,stroke:'var(--grid)','stroke-width':1}));
+   const t=el('text',{x:PL-8,y:y+3.5,'text-anchor':'end',class:'axis-t mono-t'});t.textContent=v+'%';s.appendChild(t);});
+ [0,25,50,75].forEach(v=>{const x=PL+pw*v/M.length;
+   const t=el('text',{x:x,y:H-12,'text-anchor':'middle',class:'axis-t mono-t'});t.textContent=v;s.appendChild(t);});
+ const c=el('text',{x:PL+pw/2,y:H-1,'text-anchor':'middle',class:'axis-t'});c.textContent='miners, ranked by share';s.appendChild(c);
+ s.appendChild(el('line',{x1:PL,y1:PT+ph,x2:W-PR,y2:PT,stroke:'var(--ink-3)','stroke-width':2,'stroke-dasharray':'4 4','stroke-linecap':'round'}));
+ let cum=0;const pts=[[PL,PT+ph]];
+ M.forEach((m,i)=>{cum+=m.share;pts.push([PL+pw*(i+1)/M.length,PT+ph-ph*cum/100]);});
+ s.appendChild(el('path',{d:'M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L'),fill:'none',
+   stroke:'var(--accent)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+ [[10,55.7],[20,73.5],[38,91.1]].forEach(([n,v])=>{const x=PL+pw*n/M.length,y=PT+ph-ph*v/100;
+   s.appendChild(el('circle',{cx:x,cy:y,r:4.5,fill:'var(--accent)',stroke:'var(--surface)','stroke-width':2}));
+   const t=el('text',{x:x+9,y:y+4,class:'axis-t mono-t'});t.textContent=`top ${n} · ${v}%`;s.appendChild(t);});
+ document.getElementById('c-lorenz').appendChild(s);})();
 
-/* ---- growth bars ---- */
-(function(){
-  const data=[['Epoch 5',1.56,'45 miners'],['Epoch 6',1.52,'42 miners'],['Epoch 7',2.56,'75 miners']];
-  const W=520,H=224,PL=44,PB=44,PT=18, pw=W-PL-18, ph=H-PT-PB, max=3;
-  const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img',
-    'aria-label':'Daily token throughput by epoch'});
-  [0,1,2,3].forEach(v=>{const y=PT+ph-ph*v/max;
-    s.appendChild(el('line',{x1:PL,x2:W-18,y1:y,y2:y,stroke:'var(--grid)','stroke-width':1}));
-    const t=el('text',{x:PL-8,y:y+3.5,'text-anchor':'end',class:'axis-t mono-t'});
-    t.textContent=v+' B'; s.appendChild(t);});
-  const bw=Math.min(78,pw/data.length-30);
-  data.forEach((d,i)=>{
-    const x=PL+ (pw/data.length)*i + (pw/data.length-bw)/2;
-    const h=ph*d[1]/max, y=PT+ph-h;
-    const b=el('rect',{x:x,y:y,width:bw,height:h,rx:2,class:'bar'});
-    b.addEventListener('mousemove',e=>showTip(e,`<div class="th">${d[0]}</div><b>${d[1]} B</b> tokens/day<br>${d[2]}`));
-    b.addEventListener('mouseleave',hideTip); s.appendChild(b);
-    const v=el('text',{x:x+bw/2,y:y-6,'text-anchor':'middle',class:'axis-t mono-t',
-      style:'fill:var(--ink);font-weight:600;font-size:12px'});
-    v.textContent=d[1].toFixed(2); s.appendChild(v);
-    const l=el('text',{x:x+bw/2,y:H-24,'text-anchor':'middle',class:'axis-t'}); l.textContent=d[0]; s.appendChild(l);
-    const m=el('text',{x:x+bw/2,y:H-11,'text-anchor':'middle',class:'axis-t mono-t'}); m.textContent=d[2]; s.appendChild(m);
-  });
-  document.getElementById('c-growth').appendChild(s);
-})();
+/* strategy scatter: requests (log) vs quality index, area = share */
+(function(){const W=1060,H=330,PL=52,PR=22,PT=20,PB=48,pw=W-PL-PR,ph=H-PT-PB;
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img',
+   'aria-label':'Requests versus quality index, sized by share'});
+ const lx=v=>PL+pw*(Math.log10(v)-1)/(Math.log10(120000)-1);
+ const qmax=5, ly=v=>PT+ph-ph*Math.min(v,qmax)/qmax;
+ [10,100,1000,10000,100000].forEach(v=>{const x=lx(v);
+   s.appendChild(el('line',{x1:x,x2:x,y1:PT,y2:PT+ph,stroke:'var(--grid)','stroke-width':1}));
+   const t=el('text',{x:x,y:PT+ph+15,'text-anchor':'middle',class:'axis-t mono-t'});
+   t.textContent=v>=1000?(v/1000)+'k':v;s.appendChild(t);});
+ [0,1,2,3,4,5].forEach(v=>{const y=ly(v);
+   s.appendChild(el('line',{x1:PL,x2:W-PR,y1:y,y2:y,stroke:'var(--grid)','stroke-width':1}));
+   const t=el('text',{x:PL-8,y:y+3.5,'text-anchor':'end',class:'axis-t mono-t'});t.textContent=v.toFixed(1);s.appendChild(t);});
+ const one=ly(1);
+ s.appendChild(el('line',{x1:PL,x2:W-PR,y1:one,y2:one,stroke:'var(--ink-3)','stroke-width':2,'stroke-dasharray':'5 5'}));
+ const xt=el('text',{x:PL+pw/2,y:H-8,'text-anchor':'middle',class:'axis-t'});
+ xt.textContent='requests served (log scale)';s.appendChild(xt);
+ const yt=el('text',{x:14,y:PT+ph/2,'text-anchor':'middle',class:'axis-t',
+   transform:`rotate(-90 14 ${PT+ph/2})`});yt.textContent='quality index (tok/req ÷ network mean)';s.appendChild(yt);
+ [...M].sort((a,b)=>a.share-b.share).forEach(m=>{
+   const r=Math.max(3.5,Math.sqrt(m.share)*7.2);
+   const c=el('circle',{cx:lx(m.req),cy:ly(m.qi),r:r,class:'pt'+(m.qi>1.5?' spec':'')});
+   c.addEventListener('mousemove',e=>showTip(e,
+     `<div class="th">${m.hk}</div><b>${m.share.toFixed(2)}%</b> share · rank ${m.i+1}<br>`+
+     `${fmt(m.req)} req · ${fmt(m.tpr)} tok/req<br>QI <b>${m.qi.toFixed(2)}</b> · conc <b>${m.conc.toFixed(2)}</b>`));
+   c.addEventListener('mouseleave',hideTip);s.appendChild(c);});
+ const note=el('text',{x:lx(157)+12,y:ly(4.8)+4,class:'axis-t mono-t',style:'fill:var(--alt)'});
+ note.textContent='← 5GEawS · QI 4.80 on 157 req';s.appendChild(note);
+ document.getElementById('c-scatter').appendChild(s);})();
 
-/* ---- tokens per request ---- */
-(function(){
-  const W=520,H=224,PL=52,PB=44,PT=18, pw=W-PL-18, ph=H-PT-PB, max=6000;
-  const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img',
-    'aria-label':'Average tokens per request by epoch'});
-  [0,2000,4000,6000].forEach(v=>{const y=PT+ph-ph*v/max;
-    s.appendChild(el('line',{x1:PL,x2:W-18,y1:y,y2:y,stroke:'var(--grid)','stroke-width':1}));
-    const t=el('text',{x:PL-8,y:y+3.5,'text-anchor':'end',class:'axis-t mono-t'});
-    t.textContent=(v/1000)+'k'; s.appendChild(t);});
-  const data=[['Epoch 5',3438,'baseline'],['Epoch 7',4802,'+40%']];
-  const bw=70;
-  data.forEach((d,i)=>{
-    const x=PL+(pw/2.6)*i+26, h=ph*d[1]/max, y=PT+ph-h;
-    const b=el('rect',{x:x,y:y,width:bw,height:h,rx:2,class:'bar'});
-    b.addEventListener('mousemove',e=>showTip(e,`<div class="th">${d[0]}</div><b>${fmt(d[1])}</b> tokens/request<br>${d[2]}`));
-    b.addEventListener('mouseleave',hideTip); s.appendChild(b);
-    const v=el('text',{x:x+bw/2,y:y-6,'text-anchor':'middle',class:'axis-t mono-t',
-      style:'fill:var(--ink);font-weight:600;font-size:12px'});
-    v.textContent=fmt(d[1]); s.appendChild(v);
-    const l=el('text',{x:x+bw/2,y:H-24,'text-anchor':'middle',class:'axis-t'}); l.textContent=d[0]; s.appendChild(l);
-    const m=el('text',{x:x+bw/2,y:H-11,'text-anchor':'middle',class:'axis-t mono-t'}); m.textContent=d[2]; s.appendChild(m);
-  });
-  const hx=PL+(pw/2.6)*1+26+bw+18, hy=PT+ph-ph*23047/max;
-  s.appendChild(el('line',{x1:PL,x2:W-18,y1:Math.max(PT,hy),y2:Math.max(PT,hy),
-    stroke:'var(--alt)','stroke-width':2,'stroke-dasharray':'3 4'}));
-  const ht=el('text',{x:W-18,y:PT+11,'text-anchor':'end',class:'axis-t mono-t',style:'fill:var(--alt)'});
-  ht.textContent='outlier 23,047 ↑'; s.appendChild(ht);
-  document.getElementById('c-tpr').appendChild(s);
-})();
+/* growth */
+(function(){const data=[['Epoch 5',1.56,'45 miners'],['Epoch 6',1.52,'42 miners'],['Epoch 7',2.56,'75 miners']];
+ const W=520,H=224,PL=44,PB=44,PT=18,pw=W-PL-18,ph=H-PT-PB,max=3;
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img','aria-label':'Daily tokens by epoch'});
+ [0,1,2,3].forEach(v=>{const y=PT+ph-ph*v/max;
+   s.appendChild(el('line',{x1:PL,x2:W-18,y1:y,y2:y,stroke:'var(--grid)','stroke-width':1}));
+   const t=el('text',{x:PL-8,y:y+3.5,'text-anchor':'end',class:'axis-t mono-t'});t.textContent=v+' B';s.appendChild(t);});
+ const bw=Math.min(78,pw/data.length-30);
+ data.forEach((d,i)=>{const x=PL+(pw/data.length)*i+(pw/data.length-bw)/2,h=ph*d[1]/max,y=PT+ph-h;
+   const b=el('rect',{x:x,y:y,width:bw,height:h,rx:2,class:'bar'});
+   b.addEventListener('mousemove',e=>showTip(e,`<div class="th">${d[0]}</div><b>${d[1]} B</b> tokens/day<br>${d[2]}`));
+   b.addEventListener('mouseleave',hideTip);s.appendChild(b);
+   const v=el('text',{x:x+bw/2,y:y-6,'text-anchor':'middle',class:'axis-t mono-t',style:'fill:var(--ink);font-weight:600;font-size:12px'});
+   v.textContent=d[1].toFixed(2);s.appendChild(v);
+   const l=el('text',{x:x+bw/2,y:H-24,'text-anchor':'middle',class:'axis-t'});l.textContent=d[0];s.appendChild(l);
+   const m2=el('text',{x:x+bw/2,y:H-11,'text-anchor':'middle',class:'axis-t mono-t'});m2.textContent=d[2];s.appendChild(m2);});
+ document.getElementById('c-growth').appendChild(s);})();
 
-/* ---- gate watch ---- */
-(function(){
-  const at=D.filter(r=>r[2]<99.5).sort((a,b)=>a[2]-b[2]);
-  const host=document.getElementById('gates');
-  at.forEach(r=>{
-    const proj=Math.round(r[1]/2.33*7), crosses=proj>=MINREQ, risk=crosses&&r[2]<GATE;
-    const row=document.createElement('div'); row.className='gate-row'+(risk?' risk':'');
-    const lo=98.5, w=Math.max(0,Math.min(100,(r[2]-lo)/(100-lo)*100));
-    const gpos=(GATE-lo)/(100-lo)*100;
-    row.innerHTML=
-      `<span class="who mono">${r[0].slice(0,6)}</span>`+
-      `<span class="mono" style="font-size:13px;min-width:52px">${r[2].toFixed(1)}%</span>`+
-      `<span class="gate-bar"><i style="width:${w}%"></i><u style="left:${gpos}%" title="99% gate"></u></span>`+
-      `<span class="mono" style="font-size:12px;color:var(--ink-3);min-width:104px">${fmt(r[1])} req → ~${fmt(proj)}</span>`+
-      `<span class="tag ${risk?'no':(crosses?'wa':'ok')}">${risk?'will zero':(crosses?'crosses min':'auto-pass')}</span>`;
-    host.appendChild(row);
-  });
-})();
+/* tokens per request */
+(function(){const W=520,H=224,PL=52,PB=44,PT=18,pw=W-PL-18,ph=H-PT-PB,max=6000;
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img','aria-label':'Average tokens per request'});
+ [0,2000,4000,6000].forEach(v=>{const y=PT+ph-ph*v/max;
+   s.appendChild(el('line',{x1:PL,x2:W-18,y1:y,y2:y,stroke:'var(--grid)','stroke-width':1}));
+   const t=el('text',{x:PL-8,y:y+3.5,'text-anchor':'end',class:'axis-t mono-t'});t.textContent=(v/1000)+'k';s.appendChild(t);});
+ [['Epoch 5',3438,'baseline'],['Epoch 7',4802,'+40%']].forEach((d,i)=>{
+   const bw=70,x=PL+(pw/2.6)*i+26,h=ph*d[1]/max,y=PT+ph-h;
+   const b=el('rect',{x:x,y:y,width:bw,height:h,rx:2,class:'bar'});
+   b.addEventListener('mousemove',e=>showTip(e,`<div class="th">${d[0]}</div><b>${fmt(d[1])}</b> tokens/request<br>${d[2]}`));
+   b.addEventListener('mouseleave',hideTip);s.appendChild(b);
+   const v=el('text',{x:x+bw/2,y:y-6,'text-anchor':'middle',class:'axis-t mono-t',style:'fill:var(--ink);font-weight:600;font-size:12px'});
+   v.textContent=fmt(d[1]);s.appendChild(v);
+   const l=el('text',{x:x+bw/2,y:H-24,'text-anchor':'middle',class:'axis-t'});l.textContent=d[0];s.appendChild(l);
+   const m2=el('text',{x:x+bw/2,y:H-11,'text-anchor':'middle',class:'axis-t mono-t'});m2.textContent=d[2];s.appendChild(m2);});
+ document.getElementById('c-tpr').appendChild(s);})();
 
-/* ---- leaderboard ---- */
+/* miner status cards */
+(function(){const host=document.getElementById('mcards');
+ M.slice(0,12).forEach(m=>{
+   const d=document.createElement('div');d.className='mcard'+(m.i===0?' lead':'');
+   const mc=m.margin<=0?'badc':(m.margin<0.5?'warnc':'good');
+   d.innerHTML=
+     `<div class="mcard-top"><span class="hk">${m.hk.slice(0,6)}…</span><span class="rk">#${m.i+1}</span></div>`+
+     `<div class="mvars">`+
+     `<div class="mvar"><div class="k">Share</div><div class="v">${m.share.toFixed(2)}%</div></div>`+
+     `<div class="mvar"><div class="k">Tokens / day</div><div class="v">${(m.tpd/1e6).toFixed(1)} M</div></div>`+
+     `<div class="mvar"><div class="k">Requests / day</div><div class="v">${fmt(m.rpd)}</div></div>`+
+     `<div class="mvar"><div class="k">Tokens / req</div><div class="v">${fmt(m.tpr)}</div></div>`+
+     `<div class="mvar"><div class="k">Quality index</div><div class="v">${m.qi.toFixed(2)}</div></div>`+
+     `<div class="mvar"><div class="k">Concurrency</div><div class="v">${m.conc.toFixed(2)}</div></div>`+
+     `<div class="mvar"><div class="k">Accept</div><div class="v ${mc}">${m.acc.toFixed(1)}%</div></div>`+
+     `<div class="mvar"><div class="k">Gate margin</div><div class="v ${mc}">${m.margin>=0?'+':''}${m.margin.toFixed(2)}</div></div>`+
+     `</div><div class="mbar"><i style="width:${(m.share/M[0].share*100).toFixed(1)}%"></i></div>`+
+     `<div class="mfoot">${m.i===0?'▲ leader — sets the bar':'gap to #1: +'+(m.gap/1e6).toFixed(1)+' M tok/day'}</div>`;
+   host.appendChild(d);});})();
+
+/* gate rows */
+(function(){const host=document.getElementById('gates');
+ M.filter(m=>m.acc<99.5).sort((a,b)=>a.acc-b.acc).forEach(m=>{
+   const proj=Math.round(m.rpd*WEEK),crosses=proj>=MINREQ,lo=98.5;
+   const w=Math.max(0,Math.min(100,(m.acc-lo)/(100-lo)*100)),gp=(GATE-lo)/(100-lo)*100;
+   const row=document.createElement('div');row.className='gate-row'+(m.risk?' risk':'');
+   row.innerHTML=`<span class="who mono">${m.hk.slice(0,6)}</span>`+
+     `<span class="mono" style="font-size:13px;min-width:52px">${m.acc.toFixed(1)}%</span>`+
+     `<span class="gate-bar"><i style="width:${w}%"></i><u style="left:${gp}%" title="99% gate"></u></span>`+
+     `<span class="mono" style="font-size:12px;color:var(--ink-3);min-width:104px">${fmt(m.req)} req → ~${fmt(proj)}</span>`+
+     `<span class="tag ${m.risk?'no':(crosses?'wa':'ok')}">${m.risk?'will zero':(crosses?'crosses min':'auto-pass')}</span>`;
+   host.appendChild(row);});})();
+
+/* margin distribution */
 (function(){
-  const tb=document.getElementById('tbody'), maxp=pct(D[0][3]);
-  D.forEach((r,i)=>{
-    const p=pct(r[3]), risk=r[2]<GATE && Math.round(r[1]/2.33*7)>=MINREQ;
-    const tr=document.createElement('tr'); if(risk) tr.className='risk';
-    tr.innerHTML=
-      `<td class="rank mono">${i+1}</td>`+
-      `<td class="mono">${r[0]}</td>`+
-      `<td class="mono">${fmt(r[1])}</td>`+
-      `<td class="mono" style="color:${r[2]<GATE?'var(--crit)':(r[2]<99.5?'var(--warn)':'var(--ink-2)')}">${r[2].toFixed(1)}%</td>`+
-      `<td class="mono">${fmt(r[3])}</td>`+
-      `<td class="mono" style="color:var(--ink-2)">${fmt(Math.round(r[3]/r[1]))}</td>`+
-      `<td class="sharecell mono"><i style="width:${(p/maxp*74).toFixed(1)}px"></i><span>${p.toFixed(2)}%</span></td>`;
-    tb.appendChild(tr);
-  });
-})();
+ const buckets=[['At or below gate',m=>m.margin<=0,'var(--crit)'],
+   ['Margin < 0.50',m=>m.margin>0&&m.margin<0.5,'var(--warn)'],
+   ['Margin < 0.90',m=>m.margin>=0.5&&m.margin<0.9,'var(--alt)'],
+   ['Clean (≥ 99.9%)',m=>m.margin>=0.9,'var(--pass)']];
+ const host=document.getElementById('margins');
+ buckets.forEach(([label,fn,col])=>{const n=M.filter(fn).length;
+   const r=document.createElement('div');r.className='mrow';
+   r.innerHTML=`<span class="t">${label}</span>`+
+     `<span class="b"><i style="width:${(n/M.length*100).toFixed(1)}%;background:${col}"></i></span>`+
+     `<span class="c mono">${n}</span>`;
+   host.appendChild(r);});})();
+
+/* leaderboard */
+(function(){const tb=document.getElementById('tbody'),maxp=M[0].share;
+ M.forEach(m=>{const tr=document.createElement('tr');if(m.risk)tr.className='risk';
+   const mc=m.margin<=0?'var(--crit)':(m.margin<0.5?'var(--warn)':'var(--ink-2)');
+   tr.innerHTML=`<td class="rank mono">${m.i+1}</td><td class="mono">${m.hk}</td>`+
+     `<td class="mono">${fmt(m.req)}</td><td class="mono" style="color:var(--ink-2)">${fmt(m.rpd)}</td>`+
+     `<td class="mono" style="color:${mc}">${m.acc.toFixed(1)}%</td>`+
+     `<td class="mono" style="color:${mc}">${m.margin>=0?'+':''}${m.margin.toFixed(2)}</td>`+
+     `<td class="mono">${fmt(m.tok)}</td><td class="mono" style="color:var(--ink-2)">${fmt(m.tpr)}</td>`+
+     `<td class="mono" style="color:${m.qi>=1.5?'var(--alt)':'var(--ink-2)'}">${m.qi.toFixed(2)}</td>`+
+     `<td class="mono" style="color:var(--ink-2)">${m.conc.toFixed(2)}</td>`+
+     `<td class="sharecell mono"><i style="width:${(m.share/maxp*70).toFixed(1)}px"></i><span>${m.share.toFixed(2)}%</span></td>`;
+   tb.appendChild(tr);});})();
 </script>
-<script>
-(function(){
-  var root=document.documentElement, btn=document.getElementById('themebtn');
-  var saved=null; try{saved=localStorage.getItem('engy-theme')}catch(e){}
-  if(saved) root.setAttribute('data-theme',saved);
-  function label(){
-    var t=root.getAttribute('data-theme');
-    if(!t) t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-    document.getElementById('themelbl').textContent=t.toUpperCase();
-  }
-  label();
-  btn.addEventListener('click',function(){
-    var cur=root.getAttribute('data-theme');
-    if(!cur) cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-    var next=cur==='dark'?'light':'dark';
-    root.setAttribute('data-theme',next);
-    try{localStorage.setItem('engy-theme',next)}catch(e){}
-    label();
-  });
-})();
-</script>
+<script>(function(){var root=document.documentElement,btn=document.getElementById('themebtn'),saved=null;
+try{saved=localStorage.getItem('engy-theme')}catch(e){}
+if(saved)root.setAttribute('data-theme',saved);
+function label(){var t=root.getAttribute('data-theme');
+ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ document.getElementById('themelbl').textContent=t.toUpperCase();}
+label();btn.addEventListener('click',function(){var c=root.getAttribute('data-theme');
+ if(!c)c=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ var n=c==='dark'?'light':'dark';root.setAttribute('data-theme',n);
+ try{localStorage.setItem('engy-theme',n)}catch(e){}label();});})();</script>
 </body>
 </html>
